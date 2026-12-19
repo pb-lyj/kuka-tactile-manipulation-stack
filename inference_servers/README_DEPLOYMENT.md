@@ -21,71 +21,11 @@
 └─────────────────────────────────────────────────────────────┘
 ```
 
-## 文件位置
-
-### ACT环境 (Python 3.8)
-```
-TAC_ACT/
-├── act_inference_server.py          # 推理服务器
-├── start_act_server.sh               # 启动脚本
-└── act-plus-plus/
-    ├── deploy_policy.py
-    ├── policy.py
-    └── wandb/dido_cnnae_policy/files/
-        ├── dido_cnnae_policy_best.ckpt  # 模型权重 (655MB)
-        └── config.yaml                   # 配置文件
-```
-
-### ROS2环境 (Python 3.12)
-```
-src/haptic/
-└── haptic/
-    ├── act_bridge.py                 # 桥接节点
-    ├── cartesian_controller.py       # 控制器
-    └── ...
-```
-
 ## 使用步骤
 
-### 1. 启动ACT推理服务器
+### 1. 启动 ACT 推理服务器
 
-**Terminal 1:**
-```bash
-# 方法1: 使用启动脚本（推荐）
-cd <PATH_TO_WORKSPACE>/inference_servers
-./start_act_server.sh
-
-# 方法2: 手动启动
-conda activate act_py38
-cd <PATH_TO_WORKSPACE>/inference_servers
-python act_inference_server.py \
-    --checkpoint act-plus-plus/wandb/dido_cnnae_policy/files/dido_cnnae_policy_best.ckpt \
-    --config act-plus-plus/wandb/dido_cnnae_policy/files/config.yaml \
-    --device cuda:0 \
-    --port 5555
-```
-
-**预期输出:**
-```
-============================================================
-ACT推理服务器初始化
-============================================================
-加载模型:
-  Checkpoint: act-plus-plus/wandb/dido_cnnae_policy/files/dido_cnnae_policy_best.ckpt
-  Config: act-plus-plus/wandb/dido_cnnae_policy/files/config.yaml
-  Device: cuda:0
-
-模型参数:
-  Chunk size: 30
-  State dim: 3
-  Action dim: 3
-
-✅ 服务器启动成功
-   监听端口: tcp://*:5555
-============================================================
-
-等待ROS2桥接节点连接...
-```
+请按 [独立启动](README.md) 配置 ACT_CHECKPOINT 和 ACT_CONFIG，在 act_py38 环境运行服务。先验证模型和归一化参数，再连接机器人。
 
 ### 2. 启动机器人硬件和控制器
 
@@ -188,7 +128,7 @@ ros2 topic hz /lbr/state/pose
 
 ```bash
 # 1. ACT推理服务器 (Terminal 1)
-./TAC_ACT/start_act_server.sh
+python inference_servers/act_inference_server.py
 
 # 2. 机器人硬件 (Terminal 2)
 ros2 launch lbr_bringup hardware.launch.py ctrl:=lbr_joint_position_command_controller model:=iiwa14

@@ -20,10 +20,9 @@ from pathlib import Path
 # ============================================================================
 # 配置参数（静态配置，无需命令行参数）
 # ============================================================================
-PROJECT_ROOT = Path(__file__).parent
-
-# 模型配置
-CHECKPOINT_PATH = PROJECT_ROOT / "dp_tactile/data/outputs/latest.ckpt"
+PROJECT_ROOT = Path(__file__).resolve().parent
+MODEL_PATH = PROJECT_ROOT / "checkpoints/dp_f"
+CHECKPOINT_PATH = Path(os.environ.get("DP_FORCE_CHECKPOINT", MODEL_PATH / "latest.ckpt")).expanduser().resolve()
 DEVICE = "cuda:0"
 
 # 服务器配置
@@ -63,7 +62,9 @@ def check_environment():
 # 导入DP模块
 # ============================================================================
 # 添加DP路径
-sys.path.insert(0, str(PROJECT_ROOT / "dp_tactile"))
+VARIANT = "force"
+RUNTIME = PROJECT_ROOT / "runtime"
+sys.path[:0] = [str(RUNTIME / VARIANT), str(RUNTIME / "base")]
 
 from deploy_policy import get_lowdim_model, encode_force_obs
 
@@ -98,10 +99,10 @@ class DPForceInferenceServer:
         # ZMQ服务器
         context = zmq.Context()
         self.socket = context.socket(zmq.REP)
-        self.socket.bind(f"tcp://*:{ZMQ_PORT}")
+        self.socket.bind(f"tcp://127.0.0.1:{ZMQ_PORT}")
         
         print(f"\n✅ 服务器启动成功")
-        print(f"   监听端口: tcp://*:{ZMQ_PORT}")
+        print(f"   监听端口: tcp://127.0.0.1:{ZMQ_PORT}")
         print("="*60)
         
         # 日志目录（如果启用保存）

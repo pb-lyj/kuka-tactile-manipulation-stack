@@ -88,6 +88,4 @@ Werkzeug==3.1.5
 zarr==3.1.5
 zipp==3.23.0
 zmq==0.0.0
-
-# Local editable policy package (install from generalizable_blind_insertion):
-# pip install -e <PATH_TO_GBI>/policy
+numba

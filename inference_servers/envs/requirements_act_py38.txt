@@ -46,7 +46,7 @@ nvidia-cuda-nvrtc-cu11==11.7.99
 nvidia-cuda-runtime-cu11==11.7.99
 nvidia-cudnn-cu11==8.5.0.96
 oauthlib==3.3.1
-opencv-python==4.12.0.88
+opencv-python==4.11.0.86
 packaging==25.0
 parso==0.8.5
 pexpect==4.9.0
@@ -88,6 +88,3 @@ wcwidth==0.2.14
 Werkzeug==3.0.6
 zipp==3.20.2
 zmq==0.0.0
-
-# Local editable policy package (install from kuka-tactile-research-archive if running ACT):
-# pip install -e <PATH_TO_RESEARCH_ARCHIVE>/policies/act/act-plus-plus/detr

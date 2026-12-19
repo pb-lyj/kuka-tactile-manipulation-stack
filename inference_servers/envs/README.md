@@ -15,8 +15,6 @@ Because ROS 2 Jazzy runs on **system Python 3.12** while policy inference checkp
 conda create -n act_py38 python=3.8 -y
 conda activate act_py38
 pip install -r inference_servers/envs/requirements_act_py38.txt
-# Install DETR from your local checkout of kuka-tactile-research-archive:
-pip install -e /path/to/kuka-tactile-research-archive/policies/act/act-plus-plus/detr
 ```
 
 ### 2. Diffusion Policy Inference Environment (`dp_py311`)
@@ -24,11 +22,11 @@ pip install -e /path/to/kuka-tactile-research-archive/policies/act/act-plus-plus
 conda create -n dp_py311 python=3.11 -y
 conda activate dp_py311
 pip install -r inference_servers/envs/requirements_dp_py311.txt
-# Install diffusion_policy from your local checkout of generalizable_blind_insertion:
-pip install -e /path/to/generalizable_blind_insertion/policy
 ```
 
 ### 3. ROS 2 Bridge Environment (System Python 3.12)
 ```bash
-pip install --break-system-packages -r inference_servers/envs/requirements_ros2_bridge.txt
+python -m venv --system-site-packages .venv-ros
+source .venv-ros/bin/activate
+python -m pip install -r inference_servers/envs/requirements_ros2_bridge.txt
 ```

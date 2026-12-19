@@ -6,6 +6,12 @@
 > - 论文公开仓（Diffusion Policy + 触觉表征）：`pb-lyj/generalizable_blind_insertion`
 > - 私有研究归档仓（AE、Prototype-STN、VQ-VAE/MAE/BYOL、ACT、LSTM/MLP、APT）：`pb-lyj/kuka-tactile-research-archive`
 
+## 独立部署与节点变更
+
+[推理服务说明](inference_servers/README.md)列出 ACT、图像 DP 和合力 DP 的环境、权重路径及导入检查。代码随仓库提供，模型、标定和厂商程序需本地配置。使用 git clone --recurse-submodules 获取固定版本驱动。
+
+移除了无对应实现的 execute 和 admittance_with_zero_reset 入口。现有 teach_prepare.py 使用 lbr_demos_advanced_py 的 admittance_control 和 haptic 的 reset，后者不提供旧版 reset_zero 服务。固定的 LBR 提交来自 Humble 分支，Jazzy 构建仍需验证。编译并加载环境后用 ros2 pkg executables haptic 检查入口。
+
 ## 目录结构
 
 - `deps/`：`kuka_deps.repos`（`vcstool` 锁定上游 KUKA FRI/LBR 版本）与本地导纳控制调参补丁 `patches/lbr_fri_ros2_stack.patch`（含重力偏置、增益与 200Hz 更新频率）。

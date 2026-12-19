@@ -1,3 +1,5 @@
+在仓库根目录执行 `export KUKA_WS="$PWD"`，每个终端都需设置。当前路径和环境以[推理服务说明](../inference_servers/README.md)为准。
+
 # DP部署测试指南
 
 ## 系统架构
@@ -43,7 +45,7 @@ Cartesian Controller
 
 创建DP Python环境:
 ```bash
-cd ~/robot_space_2/ros2_driver_layer/TAC_ACT/dp_tactile
+cd $KUKA_WS/inference_servers
 conda env create -f environment_simple.yml
 # 等待安装完成（可能需要5-10分钟）
 
@@ -55,19 +57,19 @@ python -c "import torch; print(f'PyTorch: {torch.__version__}, CUDA: {torch.cuda
 确认文件存在:
 ```bash
 # DP模型checkpoint
-ls ~/robot_space_2/ros2_driver_layer/TAC_ACT/dp_tactile/data/outputs/best_model.ckpt
+ls $KUKA_WS/inference_servers/checkpoints/dp/latest.ckpt
 
 # DP服务器
-ls ~/robot_space_2/ros2_driver_layer/TAC_ACT/dp_inference_server.py
+ls $KUKA_WS/inference_servers/dp_inference_server.py
 
 # DP桥接节点
-ls ~/robot_space_2/ros2_driver_layer/src/haptic/haptic/dp_bridge.py
+ls $KUKA_WS/src/haptic/haptic/dp_bridge.py
 ```
 
 ### 2. 编译ROS2包
 
 ```bash
-cd ~/robot_space_2/ros2_driver_layer
+cd $KUKA_WS
 colcon build --packages-select haptic --symlink-install
 source install/setup.bash
 ```
@@ -76,8 +78,8 @@ source install/setup.bash
 
 #### Terminal 1: DP推理服务器
 ```bash
-cd ~/robot_space_2/ros2_driver_layer/TAC_ACT
-bash test_dp_server.sh
+cd $KUKA_WS/inference_servers
+python dp_inference_server.py
 
 # 或手动启动:
 # conda activate dp_py311
@@ -90,7 +92,7 @@ bash test_dp_server.sh
 DP触觉策略推理服务器
 ============================================================
 环境检查
-✓ Checkpoint: best_model.ckpt (XXX.XMB)
+✓ Checkpoint: latest.ckpt (XXX.XMB)
 ✓ GPU: NVIDIA GeForce GTX 1650 Ti
 ============================================================
 DP推理服务器初始化
@@ -106,7 +108,7 @@ DP推理服务器初始化
 
 #### Terminal 2: 模拟数据发布器（测试阶段）
 ```bash
-cd ~/robot_space_2/ros2_driver_layer
+cd $KUKA_WS
 source install/setup.bash
 ros2 run haptic mock_data
 ```
@@ -122,8 +124,9 @@ ros2 topic echo /lbr/state/pose
 
 #### Terminal 3: DP桥接节点
 ```bash
-cd ~/robot_space_2/ros2_driver_layer
-bash test_dp_bridge.sh
+cd $KUKA_WS
+source install/setup.bash
+ros2 run haptic dp_bridge
 
 # 或手动启动:
 # source install/setup.bash
@@ -228,16 +231,16 @@ ros2 run haptic dp_bridge --ros-args --log-level debug
 conda env list | grep dp_py311
 
 # 如果不存在，创建环境
-cd ~/robot_space_2/ros2_driver_layer/TAC_ACT/dp_tactile
+cd $KUKA_WS/inference_servers
 conda env create -f environment_simple.yml
 
 # 检查checkpoint路径
-ls ~/robot_space_2/ros2_driver_layer/TAC_ACT/dp_tactile/data/outputs/best_model.ckpt
+ls $KUKA_WS/inference_servers/checkpoints/dp/latest.ckpt
 
 # 测试环境
 conda activate dp_py311
 python -c "import torch; print(torch.__version__)"
-python ~/robot_space_2/ros2_driver_layer/TAC_ACT/test_dp_import.py
+python -c "import dp_inference_server"
 ```
 
 ### 2. 桥接节点连接失败
@@ -297,20 +300,15 @@ ros2 topic echo /forces_l --once
 ## 文件清单
 
 ```
-TAC_ACT/
+inference_servers/
 ├── dp_inference_server.py        # DP推理服务器（Python 3.8）
 ├── test_dp_server.sh             # 服务器启动脚本
-└── dp_tactile/
-    ├── deploy_policy.py          # 部署接口
-    ├── dp_model.py               # DP模型
-    ├── eval_policy_real.py       # 原始推理脚本（参考）
-    └── data/outputs/
-        └── best_model.ckpt       # 模型权重
+├── runtime/
+└── checkpoints/dp/latest.ckpt       # 模型权重
 
 src/haptic/haptic/
 ├── dp_bridge.py                  # DP桥接节点（ROS2, Python 3.12）
 └── mock_data_publisher.py        # 模拟数据发布器
 
-test_dp_bridge.sh                 # 桥接节点启动脚本
 TEST_DP_BRIDGE.md                 # 本文档
 ```

@@ -6,6 +6,12 @@ Portable ROS 2 execution, sensing, data-recording, and policy-bridging workspace
 > - Public paper repo (Diffusion Policy + Tactile Representation): `pb-lyj/generalizable_blind_insertion`
 > - Private research/training archive (AE, Prototype-STN, VQ-VAE/MAE/BYOL, ACT, LSTM/MLP, APT): `pb-lyj/kuka-tactile-research-archive`
 
+## Standalone deployment
+
+See [server setup and import checks](inference_servers/README.md). ACT, DETR and tactile DP code ships locally. Supply trusted weights, calibration and vendor binaries separately. The pinned LBR revision is from Humble. Verify the Jazzy build before hardware use.
+
+Removed stale execute and admittance_with_zero_reset registrations. teach_prepare.py uses the LBR admittance_control executable and haptic reset. This does not implement the historical reset_zero service. Check installed commands with `ros2 pkg executables haptic`.
+
 ## Workspace Structure
 
 ```text

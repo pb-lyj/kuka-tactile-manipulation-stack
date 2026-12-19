@@ -34,3 +34,5 @@ training_data/
 .DS_Store
 *.log
 **/.git_backup_*/
+/inference_servers/checkpoints/
+/inference_servers/log/

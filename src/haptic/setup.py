@@ -41,7 +41,6 @@ setup(
             'tac3d_r = haptic.tac3d_r:main',
             'tac3d_l = haptic.tac3d_l:main',
             
-            'admittance_with_zero_reset = haptic.admittance_with_zero_reset:main',
             
             'dataset_recorder = haptic.dataset_recorder:main',
             'dataset_recorder_h5 = haptic.dataset_recorder_h5:main',
@@ -49,7 +48,6 @@ setup(
             'test_force = haptic.test_force:main',
 
             'reset = haptic.reset:main',  # 重置机械臂到初始位置节点
-            "execute = haptic.execute:main",  # 废弃执行器节点
             
             'cartesian_controller = haptic.cartesian_controller:main',  # 笛卡尔控制器节点
             'kb_c = haptic.keyboard_control:main',  # 键盘控制节点
