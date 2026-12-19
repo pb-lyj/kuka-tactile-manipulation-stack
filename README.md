@@ -28,10 +28,12 @@ kuka-tactile-manipulation-stack/
 
 ## Quick Start (Ubuntu 24.04 + ROS 2 Jazzy)
 
-### 1. Fetch Upstream KUKA Dependencies & Apply Patch
+### 1. Clone With Submodules & Apply Local Admittance Patch
+`src/fri`, `src/lbr_fri_idl`, and `src/lbr_fri_ros2_stack` are pinned directly as Git submodules:
 ```bash
-sudo apt install python3-vcstool
-bash deps/setup_deps.sh
+git clone --recurse-submodules https://github.com/pb-lyj/kuka-tactile-manipulation-stack.git
+cd kuka-tactile-manipulation-stack
+bash deps/setup_deps.sh   # initializes submodules (if omitted) & applies deps/patches/lbr_fri_ros2_stack.patch
 ```
 
 ### 2. Install Local Tac3D Binary & Sensor Calibration

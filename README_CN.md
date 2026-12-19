@@ -19,8 +19,11 @@
 ## 快速部署（Ubuntu 24.04 + ROS 2 Jazzy）
 
 ```bash
-# 1. 拉取上游 KUKA 驱动并自动应用导纳控制补丁
-sudo apt install python3-vcstool
+# 1. 递归克隆仓库（自动拉取锁定版本的 src/fri、src/lbr_fri_idl、src/lbr_fri_ros2_stack 子模块）
+git clone --recurse-submodules https://github.com/pb-lyj/kuka-tactile-manipulation-stack.git
+cd kuka-tactile-manipulation-stack
+
+# 应用本地导纳控制与 200Hz 控制频率补丁
 bash deps/setup_deps.sh
 
 # 2. 按 src/Tac3D-SDK-v3.3.0/Tac3D-Core/README.md 放入本地 Tac3D 可执行文件与传感器标定目录

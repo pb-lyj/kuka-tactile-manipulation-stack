@@ -3,11 +3,6 @@ build/
 install/
 log/
 
-# Imported upstream KUKA repos (fetched via deps/setup_deps.sh)
-src/fri/
-src/lbr_fri_idl/
-src/lbr_fri_ros2_stack/
-
 # Proprietary Tac3D binary, real sensor calibration, and runtime logs
 src/Tac3D-SDK-v3.3.0/Tac3D-Core/Tac3D
 src/Tac3D-SDK-v3.3.0/Tac3D-Core/*_Log/
