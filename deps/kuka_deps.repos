@@ -1,0 +1,13 @@
+repositories:
+  fri:
+    type: git
+    url: https://github.com/lbr-stack/fri.git
+    version: 581194240a7e05bb2bc4d613ab59e450c3a2291b
+  lbr_fri_idl:
+    type: git
+    url: https://github.com/lbr-stack/lbr_fri_idl.git
+    version: e422bff2b3d70ec47853145b35645980df623a60
+  lbr_fri_ros2_stack:
+    type: git
+    url: https://github.com/lbr-stack/lbr_fri_ros2_stack.git
+    version: 582fbb06d0b964f1a6fc49fe48c6ee132c0d8b9f

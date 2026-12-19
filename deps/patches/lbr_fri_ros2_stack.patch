@@ -1,0 +1,46 @@
+diff --git a/lbr_demos/lbr_demos_advanced_py/lbr_demos_advanced_py/admittance_controller.py b/lbr_demos/lbr_demos_advanced_py/lbr_demos_advanced_py/admittance_controller.py
+index d6875744..ba2909d9 100644
+--- a/lbr_demos/lbr_demos_advanced_py/lbr_demos_advanced_py/admittance_controller.py
++++ b/lbr_demos/lbr_demos_advanced_py/lbr_demos_advanced_py/admittance_controller.py
+@@ -10,9 +10,9 @@ class AdmittanceController(object):
+         robot_description: str,
+         base_link: str = "lbr_link_0",
+         end_effector_link: str = "lbr_link_ee",
+-        f_ext_th: np.ndarray = np.array([2.0, 2.0, 2.0, 0.5, 0.5, 0.5]),
++        f_ext_th: np.ndarray = np.array([3.0, 3.0, 3.0, 0.5, 0.5, 0.5]),
+         dq_gains: np.ndarray = np.array([1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0]),
+-        dx_gains: np.ndarray = np.array([0.1, 0.1, 0.1, 0.1, 0.1, 0.1]),
++        dx_gains: np.ndarray = np.array([0.05, 0.05, 0.05, 0.05, 0.05, 0.05]),
+     ) -> None:
+         self._lbr_joint_position_command = LBRJointPositionCommand()
+ 
+@@ -31,6 +31,7 @@ class AdmittanceController(object):
+         self._dq_gains = np.diag(dq_gains)
+         self._dx_gains = np.diag(dx_gains)
+         self._f_ext = np.zeros(6)
++        self._f_ext_bias = np.array([0.0, 0.0, -10.0, 0.0, 0.0, 0.0])
+         self._f_ext_th = f_ext_th
+         self._alpha = 0.95
+ 
+@@ -40,7 +41,7 @@ class AdmittanceController(object):
+ 
+         self._jacobian = self._jacobian_func(self._q)
+         self._jacobian_inv = np.linalg.pinv(self._jacobian, rcond=0.1)
+-        self._f_ext = self._jacobian_inv.T @ self._tau_ext
++        self._f_ext = self._jacobian_inv.T @ self._tau_ext - self._f_ext_bias
+ 
+         dx = np.where(
+             abs(self._f_ext) > self._f_ext_th,
+diff --git a/lbr_description/ros2_control/lbr_controllers.yaml b/lbr_description/ros2_control/lbr_controllers.yaml
+index 9a2a1a3d..bb60f80c 100644
+--- a/lbr_description/ros2_control/lbr_controllers.yaml
++++ b/lbr_description/ros2_control/lbr_controllers.yaml
+@@ -2,7 +2,7 @@
+ # managers regardless of their namespace. Usefull in multi-robot setups.
+ /**/controller_manager:
+   ros__parameters:
+-    update_rate: 100
++    update_rate: 200
+ 
+     # ROS 2 control broadcasters
+     joint_state_broadcaster:
